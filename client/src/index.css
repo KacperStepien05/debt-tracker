@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #16283f;
+  --color-navy-deep: #0d1a2b;
+  --color-gold: #b8935a;
+  --color-gold-light: #d9bc8c;
+  --color-cream: #f7f5ef;
+  --color-parchment: #e9e3d6;
+
+  --font-serif: Georgia, 'Times New Roman', Times, serif;
+}
+
+body {
+  margin: 0;
+  background: var(--color-cream);
+  color: var(--color-navy-deep);
+  font: 15px/1.5 system-ui, 'Segoe UI', Roboto, sans-serif;
+}

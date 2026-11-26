@@ -1,0 +1,60 @@
+{
+  "name": "debt-tracker",
+  "version": "1.0.0",
+  "description": "Debt Tracker - offline desktop app",
+  "author": "Debt Tracker",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:client": "cd client && npm run build",
+    "rebuild:native": "electron-rebuild -m server",
+    "dist": "npm run build:client && npm run rebuild:native && electron-builder"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^4.2.0",
+    "electron": "^44.4.1",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "com.debttracker.app",
+    "productName": "Debt Tracker",
+    "directories": {
+      "output": "release"
+    },
+    "asar": false,
+    "files": [
+      "main.js",
+      "dataLock.js",
+      "server/**/*",
+      "client/dist/**/*",
+      "!server/data/**"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "signAndEditExecutable": false
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.business",
+      "identity": null
+    },
+    "dmg": {
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "${productName} Portable ${version}.${ext}"
+    }
+  }
+}
